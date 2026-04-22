@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan - SMAN 1 Kutorejo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center py-10 px-4">
+
+    <!-- Header / Logo Area -->
+    <div class="text-center mb-8 animate-fade-in-down flex flex-col items-center">
+        <!-- Logo Sekolah mengambil langsung dari file lokal bernama logo.png -->
+        <img src="https://i.ibb.co.com/PvSgQdfh/sman1-kutorejo.png" alt="Logo SMAN 1 Kutorejo" class="h-32 w-auto mx-auto mb-4 drop-shadow-xl">
+        <h1 class="text-3xl font-bold text-gray-800 tracking-tight">SMAN 1 KUTOREJO</h1>
+        <p class="text-gray-600 mt-2 font-medium">Pengumuman Kelulusan Kelas XII Tahun Ajaran 2025/2026</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="glass-card w-full max-w-md rounded-2xl p-8 relative overflow-hidden transition-all duration-300">
+        
+        <!-- Countdown Section -->
+        <div id="countdown-section" class="hidden text-center py-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-50 text-blue-600 rounded-full mb-4 shadow-inner">
+                <i class="ph ph-timer text-3xl"></i>
+            </div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-2">Waktu Menuju Pengumuman</h2>
+            <p class="text-gray-600 text-sm mb-6">Pengumuman akan dibuka pada tanggal <br><span class="font-bold text-green-600">4 Mei 2026 pukul 15:00 WIB</span></p>
+            
+            <div class="flex justify-center gap-3 text-center mb-6">
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[70px]">
+                    <div id="days" class="text-2xl font-bold text-green-600">00</div>
+                    <div class="text-[10px] uppercase font-semibold text-gray-400 mt-1">Hari</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[70px]">
+                    <div id="hours" class="text-2xl font-bold text-green-600">00</div>
+                    <div class="text-[10px] uppercase font-semibold text-gray-400 mt-1">Jam</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[70px]">
+                    <div id="minutes" class="text-2xl font-bold text-green-600">00</div>
+                    <div class="text-[10px] uppercase font-semibold text-gray-400 mt-1">Menit</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 w-[70px]">
+                    <div id="seconds" class="text-2xl font-bold text-green-600">00</div>
+                    <div class="text-[10px] uppercase font-semibold text-gray-400 mt-1">Detik</div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-yellow-50 rounded-xl text-sm text-yellow-800 border border-yellow-200 flex items-start gap-3 text-left">
+                <i class="ph ph-info text-xl mt-0.5 text-yellow-600"></i>
+                <p>Form pencarian hasil kelulusan akan otomatis muncul di sini setelah waktu hitung mundur di atas selesai.</p>
+            </div>
+        </div>
+
+        <!-- Form Pencarian -->
+        <div id="search-section" class="hidden">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2">
+                <i class="ph ph-magnifying-glass text-green-600 text-2xl"></i>
+                Cek Data Kelulusan
+            </h2>
+            
+            <form id="cekForm" class="space-y-5">
+                <div>
+                    <label for="nisn" class="block text-sm font-medium text-gray-700 mb-1">NISN (Nomor Induk Siswa Nasional)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="ph ph-identification-card text-gray-400 text-lg"></i>
+                        </div>
+                        <input type="number" id="nisn" required placeholder="Masukkan NISN Anda..." 
+                            class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all text-gray-700">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Lahir</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="ph ph-calendar-blank text-gray-400 text-lg"></i>
+                        </div>
+                        <input type="date" id="dob" required 
+                            class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all text-gray-700">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmit" 
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>Lihat Hasil</span>
+                    <i class="ph ph-arrow-right font-bold"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-section" class="hidden py-10 flex-col items-center justify-center text-center">
+            <i class="ph ph-spinner animate-spin text-4xl text-green-600 mb-3"></i>
+            <p class="text-gray-600 font-medium">Mencari data siswa...</p>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="hidden flex-col items-center text-center py-4">
+            <div id="result-icon" class="w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl text-white shadow-md">
+                <!-- Icon disisipkan via JS -->
+            </div>
+            
+            <h3 id="result-name" class="text-2xl font-bold text-gray-800 mb-1">Nama Siswa</h3>
+            <p class="text-gray-500 mb-4 flex items-center gap-1 justify-center">
+                <i class="ph ph-identification-card"></i> <span id="result-nisn">123456</span> | 
+                <span id="result-info" class="font-medium">Siswa Kelas XII</span>
+            </p>
+
+            <div id="result-status-box" class="w-full py-4 px-6 rounded-xl border-2 mb-6 font-bold text-lg tracking-wide">
+                <!-- Status disisipkan via JS -->
+            </div>
+
+            <button type="button" onclick="resetForm()" 
+                class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2">
+                <i class="ph ph-arrow-left font-bold"></i>
+                <span>Kembali Cek Data Lain</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-sm text-gray-500">
+        <p>&copy; 2026 SMAN 1 Kutorejo. All rights reserved.</p>
+        <p class="mt-1">Dikelola oleh Tim IT & Kurikulum</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATABASE SISWA - SANGAT MUDAH!
+        // ==========================================
+        const rawCSV = `No,Nama lengkap,Jenis Kelamin,NISN,Tempat Lahir,Tanggal Lahir,STATUS KELULUSAN
+ABHIRAMA ARYA WARANGGANI	L	0084545767	MOJOKERTO	2008-07-21	Masih Dalam Tahap Ujicoba
+ADE BINTANG PERMANA	L	0083424789	MOJOKERTO	2008-01-02	Masih Dalam Tahap Ujicoba
+ADELIA CARISSA AFRIANY	P	0081481388	DENPASAR	2008-08-04	Masih Dalam Tahap Ujicoba
+ADELIA NUR ANGGRAINI	P	0088462128	MOJOKERTO	2008-07-28	Masih Dalam Tahap Ujicoba
+ADINDA NATASYA PUTRI SYAFI'I	P	0073590986	MOJOKERTO	2007-08-30	Masih Dalam Tahap Ujicoba
+Adinda Ramadani Safitri	P	0078952536	Sidoarjo	2007-10-11	Masih Dalam Tahap Ujicoba
+ADISTI IZUL FITRI	P	0079668900	MOJOKERTO	2007-10-19	Masih Dalam Tahap Ujicoba
+Adriyan Yoga Pratama	L	0087670877	Mojokerto	2008-02-23	Masih Dalam Tahap Ujicoba
+AEYESHA SHAFINA NINGGARA	P	0085036382	MOJOKERTO	2008-09-01	Masih Dalam Tahap Ujicoba
+AFLAH NAUFAL NURYAFI	L	0081460415	MOJOKERTO	2008-03-12	Masih Dalam Tahap Ujicoba
+AGFA BIHUWA AHSAN	L	0089114215	MOJOKERTO	2008-03-30	Masih Dalam Tahap Ujicoba
+Agil Sigit Prasetiyo	L	0087200570	Mojokerto	2008-02-12	Masih Dalam Tahap Ujicoba
+Agni Metha Frastiwi	P	0085710850	mojokerto	2008-06-07	Masih Dalam Tahap Ujicoba
+Agustin Dinda Handayani	P	0071014787	Mojokerto	2007-08-20	Masih Dalam Tahap Ujicoba
+AHMAD AMIRUDZIN SHOBIRI	L	0086666513	MOJOKERTO	2008-01-16	Masih Dalam Tahap Ujicoba
+AHMAD BAIHAKI	L	0087903144	MOJOKERTO	2008-01-31	Masih Dalam Tahap Ujicoba
+AHMAD DHANI HAMDAN ZULFA	L	3070420538	MOJOKERTO	2007-10-25	Masih Dalam Tahap Ujicoba
+AHMAD HARIS SAPUTRA	L	0088509338	MOJOKERTO	2008-03-01	Masih Dalam Tahap Ujicoba
+Ahmad Refansya Candra Rafellian	L	0083886670	Mojokerto	2008-04-05	Masih Dalam Tahap Ujicoba
+AHMAD TAZAKKA	L	0089960019	MOJOKERTO	2008-03-25	Masih Dalam Tahap Ujicoba
+Aisha Mutiara Jelita	P	0071426635	Mojokerto	2007-03-07	Masih Dalam Tahap Ujicoba
+AISYAH ZUHRIYYAH FITRI	P	0075093227	SIDOARJO	2007-10-06	Masih Dalam Tahap Ujicoba
+AJENG DWI CAHAYANI	P	0075969406	MOJOKERTO	2007-05-20	Masih Dalam Tahap Ujicoba
+Akhmad Akbar	L	0082801705	Mojokerto	2008-01-14	Masih Dalam Tahap Ujicoba
+Akhmad Davin Maulana	L	0085955665	Mojokerto	2008-03-19	Masih Dalam Tahap Ujicoba
+ALATUL ZAHRA FITRI	P	0084783052	MOJOKERTO	2008-10-10	Masih Dalam Tahap Ujicoba
+ALFATH APRILLIAN NUR SYAFAAT	L	0077282927	MOJOKERTO	2007-04-03	Masih Dalam Tahap Ujicoba
+ALFIAN DIKI PRATAMA	L	0083966712	MOJOKERTO	2008-08-10	Masih Dalam Tahap Ujicoba
+Alfrizal Pratama	L	0089439336	Mojokerto	2008-01-08	Masih Dalam Tahap Ujicoba
+ALISIA ZAHROTUL ULA	P	0074875998	SIDOARJO	2007-10-07	Masih Dalam Tahap Ujicoba
+ALITA JELITA PUTRY	P	0082306504	LAMSEL	2008-07-11	Masih Dalam Tahap Ujicoba
+ALVIRA DWI LESTARI	P	0081440551	MOJOKERTO	2008-08-26	Masih Dalam Tahap Ujicoba
+ALYSHA VIKA ALDZIKRA WIYOKO	P	0088545727	MOJOKERTO	2008-12-24	Masih Dalam Tahap Ujicoba
+ANANDA BIMO SATRIO UTOMO	L	0077141135	MOJOKERTO	2007-10-18	Masih Dalam Tahap Ujicoba
+Ananda Dwi Nurrahmah	P	0075482374	Mojokerto	2007-09-05	Masih Dalam Tahap Ujicoba
+ANANDA PUTRI WARDANA	P	0081566960	SAMARINDA	2008-07-04	Masih Dalam Tahap Ujicoba
+ANDHIKA MIROS DIANSAH	L	0087692199	MOJOKERTO	2008-03-31	Masih Dalam Tahap Ujicoba
+ANDHYTA RAHMA NISFUL LAILI	P	0088841734	Mojokerto	2008-08-01	Masih Dalam Tahap Ujicoba
+ANDIEN RASTI RAHMAWAN	P	0083570685	MOJOKERTO	2008-02-23	Masih Dalam Tahap Ujicoba
+Andrew Winata	L	0081052969	Mojokerto	2008-03-02	Masih Dalam Tahap Ujicoba
+ANGELITA FITRI DWI PUSPITASARI	P	0078738244	MOJOKERTO	2007-11-04	Masih Dalam Tahap Ujicoba
+ANGGER DWI HARDIYANTI	P	0082549847	MOJOKERTO	2008-05-22	Masih Dalam Tahap Ujicoba
+ANGGER DWI KURNIA ADY	L	0087831643	MOJOKERTO	2008-05-04	Masih Dalam Tahap Ujicoba
+ANGGI ANGGRAINI RAHMA DEWI	P	0088853231	MOJOKERTO	2008-06-25	Masih Dalam Tahap Ujicoba
+ANGGI NADIYA PUTRI	P	0081972347	MOJOKERTO	2008-01-31	Masih Dalam Tahap Ujicoba
+ANGGUN CAHYATI	P	0078453349	MOJOKERTO	2007-07-19	Masih Dalam Tahap Ujicoba
+ANINDYA AYU ADININGRUM	P	0083004867	MOJOKERTO	2008-05-17	Masih Dalam Tahap Ujicoba
+ANNISA' QOTRUNNADA ALFIRDAUS	P	0081434247	MOJOKERTO	2008-02-27	Masih Dalam Tahap Ujicoba
+Anugrah Rahmawati	P	0089818603	Mojokerto	2008-09-24	Masih Dalam Tahap Ujicoba
+APRILIA SALSABILA PUTRI	P	0082085031	Mojokerto	2008-04-22	Masih Dalam Tahap Ujicoba
+Arinda Eka Agustina	P	0083628984	Mojokerto	2008-08-26	Masih Dalam Tahap Ujicoba
+Arindue mahita Indarin	P	0071366878	Mojokerto	2007-06-09	Masih Dalam Tahap Ujicoba
+Arnia Aulandari	P	0085279273	mojokerto	2008-05-07	Masih Dalam Tahap Ujicoba
+ARYO SANDRO DWI PRAYUGA	L	0085963970	MOJOKERTO	2008-05-15	Masih Dalam Tahap Ujicoba
+Ascha Triyanti Oktavina	P	0078002972	Mojokerto	2007-04-06	Masih Dalam Tahap Ujicoba
+Assyifa Bilqis Farellian	P	0076633320	Mojokerto	2007-12-13	Masih Dalam Tahap Ujicoba
+Asyifa' Haikal Ridholloh	L	0072080084	Sidoarjo	2007-10-12	Masih Dalam Tahap Ujicoba
+AULIA RIZKYKA CAHYA	P	0072982910	GRESIK	2007-08-17	Masih Dalam Tahap Ujicoba
+AULIYA DWI ALFASANAH	P	0081028810	MOJOKERTO	2008-01-15	Masih Dalam Tahap Ujicoba
+AURA FIRDA ILAN NUUR	P	0084207315	Mojokerto	2008-05-31	Masih Dalam Tahap Ujicoba
+AUREL AFIANTI	P	0083129164	MOJOKERTO	2008-02-01	Masih Dalam Tahap Ujicoba
+Aurel Mujidah	P	0085793420	Mojokerto	2008-03-29	Masih Dalam Tahap Ujicoba
+AURELYA GHATA WIBOWO	P	0081325106	MOJOKERTO	2008-04-02	Masih Dalam Tahap Ujicoba
+AYUNDA NONITA SARI	P	0081017060	MOJOKERTO	2008-06-18	Masih Dalam Tahap Ujicoba
+AZ ZAHRA NUR WAHYUNI ZAKIYYAH TITANIA	P	0082564274	MOJOKERTO	2008-08-23	Masih Dalam Tahap Ujicoba
+Bergas Surya Prana	L	0085279063	Mojokerto	2008-03-14	Masih Dalam Tahap Ujicoba
+BINTANG FAJAR NUGRAHA	L	0085298531	SURABAYA	2008-07-21	Masih Dalam Tahap Ujicoba
+Bintang Raditya Pratama	L	0074824535	Mojokerto	2007-10-28	Masih Dalam Tahap Ujicoba
+Boy Ronald Prambudi	L	0071780246	Mojokerto	2007-08-06	Masih Dalam Tahap Ujicoba
+CAHYA RIZKI TRI AGUSTINO	L	0085885234	MOJOKERTO	2008-08-17	Masih Dalam Tahap Ujicoba
+CANTYKA MIFTHA MAYRANTI	P	0093705905	MOJOKERTO	2009-05-05	Masih Dalam Tahap Ujicoba
+Cenda Nur Adila	P	0075919565	Mojokerto	2007-08-11	Masih Dalam Tahap Ujicoba
+Ceyza Virna Azzahra	P	0083682488	Mojokerto	2008-03-10	Masih Dalam Tahap Ujicoba
+Chelsea Devina Jasmine Valentine	P	0089625448	Mojokerto	2008-02-12	Masih Dalam Tahap Ujicoba
+CINDY KEYSHA MAULIDIA	P	0084609963	MOJOKERTO	2008-03-20	Masih Dalam Tahap Ujicoba
+CINTA RAHMA ZHIYAH	P	0071414685	MOJOKERTO	2007-04-24	Masih Dalam Tahap Ujicoba
+CINTYA BELLA ANGELINA	P	0072623547	MOJOKERTO	2007-07-20	Masih Dalam Tahap Ujicoba
+Clarisha Dessya Setyana	P	0078863312	Mojokerto	2007-12-11	Masih Dalam Tahap Ujicoba
+DAFFA MUHAMMAD FAREL	L	0073936470	MOJOKERTO	2007-06-29	Masih Dalam Tahap Ujicoba
+DAFINCI PINTRA F.Y	L	0086657488	Mojokerto	2008-04-03	Masih Dalam Tahap Ujicoba
+DAVI AHMAD FACHREZA	L	0078540325	MOJOKERTO	2007-11-19	Masih Dalam Tahap Ujicoba
+Davin Andhika Pratama	L	0071292809	Mojokerto	2007-12-18	Masih Dalam Tahap Ujicoba
+DAVINA NAGITA FAUZY	P	0074703343	BANYUWANGI	2007-09-07	Masih Dalam Tahap Ujicoba
+Deny Ferdiansyah	L	0089249352	Mojokerto	2008-03-25	Masih Dalam Tahap Ujicoba
+DESINTA DWI ROFIKA ANJANI	P	0071856255	MOJOKERTO	2007-12-14	Masih Dalam Tahap Ujicoba
+DEVAN FEBRI PRIO UTOMO	L	0081827368	JEMBER	2008-02-02	Masih Dalam Tahap Ujicoba
+DEVI AKHLA AN-UMILAH	P	0088077838	MOJOKERTO	2008-05-24	Masih Dalam Tahap Ujicoba
+Devi Febrianingrum	P	0087471841	Mojokerto	2008-02-01	Masih Dalam Tahap Ujicoba
+DEVI WAHYU FITTRIANI	P	3073465923	JOMBANG	2007-12-13	Masih Dalam Tahap Ujicoba
+DEWI SHINTA ANGGRAINI	P	0081734161	Mojokerto	2008-04-13	Masih Dalam Tahap Ujicoba
+Dian Tri Wahyu Showitri	P	0083649382	Gresik	2008-07-13	Masih Dalam Tahap Ujicoba
+DIANA APRILIA PRATIWI	P	0088090124	MOJOKERTO	2008-04-06	Masih Dalam Tahap Ujicoba
+Diana Putri Ramadhani	P	0078221512	Mojokerto	2007-09-19	Masih Dalam Tahap Ujicoba
+DICHTA YULIA MENTARI	P	0088912354	MOJOKERTO	2008-07-03	Masih Dalam Tahap Ujicoba
+Dinda Ayu Putri	P	0084050729	Mojokerto	2008-11-10	Masih Dalam Tahap Ujicoba
+DINDA ZARAH ANURLYA	P	0071112646	JOMBANG	2007-07-21	Masih Dalam Tahap Ujicoba
+DINNY PUTRI MAULIDYA	P	0086585692	MOJOKERTO	2008-03-20	Masih Dalam Tahap Ujicoba
+DIVA DWI KARAMOY	P	0087368293	MOJOKERTO	2008-04-02	Masih Dalam Tahap Ujicoba
+DWI ASRIYANTI	P	0082764948	SUKABUMI	2008-05-20	Masih Dalam Tahap Ujicoba
+DWI LESTARI ADISTIANA	P	0079186751	MOJOKERTO	2007-04-03	Masih Dalam Tahap Ujicoba
+DWI LINA AGUSTIN	P	0071474106	MOJOKERTO	2007-08-22	Masih Dalam Tahap Ujicoba
+DWI MIRA SASKIA	P	0083229451	Mojokerto	2008-02-28	Masih Dalam Tahap Ujicoba
+DWI RANGGA NATALIO KRISDIYANTO	L	0076729608	MOJOKERTO	2007-12-24	Masih Dalam Tahap Ujicoba
+Dwi Rizqi Maharani	P	0077028655	Mojokerto	2007-06-02	Masih Dalam Tahap Ujicoba
+Dzikrila Hiktamimil Haqiqi	P	0073024321	MOJOKERTO	2007-06-30	Masih Dalam Tahap Ujicoba
+EKA PUPUT ROHMALIA DEA	P	0079426492	MOJOKERTO	2007-12-29	Masih Dalam Tahap Ujicoba
+EKA RAMADHANI ANISA PUTRI	P	3080550381	MOJOKERTO	2008-09-14	Masih Dalam Tahap Ujicoba
+EKKLESIA WIDYA LESTARI	P	0072445049	MOJOKERTO	2007-08-07	Masih Dalam Tahap Ujicoba
+ELISHA CHELSEA PRATAMA	P	0078119346	MOJOKERTO	2007-06-25	Masih Dalam Tahap Ujicoba
+ELOK KHURROTIN AKYUNIN	P	0061938507	MOJOKERTO	2006-10-07	Masih Dalam Tahap Ujicoba
+ELVINA NURAISYA	P	0076898331	MOJOKERTO	2007-01-14	Masih Dalam Tahap Ujicoba
+Enrico Putra Diwantara	L	0087045409	Sotek	2008-07-25	Masih Dalam Tahap Ujicoba
+ERINA SASTRA NAGARI	P	0078284258	MOJOKERTO	2007-11-22	Masih Dalam Tahap Ujicoba
+Esa Putri Jasmine Azzaroh	P	0071766878	Mojokerto	2007-04-15	Masih Dalam Tahap Ujicoba
+Etik Apriani	P	0086305863	Mojokerto	2008-05-22	Masih Dalam Tahap Ujicoba
+EXCLECIA CHANTIKA PUTRI NDAHAWALI	P	0071283926	BLORA	2007-10-10	Masih Dalam Tahap Ujicoba
+Faisal Puguh Febriansyah	L	0083361373	Mojokerto	2008-02-13	Masih Dalam Tahap Ujicoba
+Fajar Brihamdoko	L	0075417524	Mojokerto	2007-05-16	Masih Dalam Tahap Ujicoba
+FAREL RADITYA YUDHA ANUGERAH	L	0077215182	MOJOKERTO	2007-02-23	Masih Dalam Tahap Ujicoba
+FAUZAN DIKA PRATAMA	L	0081802135	Jayapura	2008-10-05	Masih Dalam Tahap Ujicoba
+FAVORITHA FEBRIANAH	P	0086854701	MOJOKERTO	2008-01-14	Masih Dalam Tahap Ujicoba
+FENTI MAULIYA	P	0076548517	MOJOKERTO	2007-03-25	Masih Dalam Tahap Ujicoba
+FENTY NUR APRILIAH	P	0086393521	MOJOKERTO	2008-04-11	Masih Dalam Tahap Ujicoba
+FILANISYA AULIA SECHAN	P	0084109799	MOJOKERTO	2008-07-20	Masih Dalam Tahap Ujicoba
+FITRI EKA NUR OKTAFIYA	P	0072259956	MOJOKERTO	2007-11-23	Masih Dalam Tahap Ujicoba
+Fitriya Nur Aini	P	0071454699	Mojokerto	2007-10-14	Masih Dalam Tahap Ujicoba
+FRISCA AGUSTIN YUDISTIA	P	0075789743	MOJOKERTO	2007-08-20	Masih Dalam Tahap Ujicoba
+FRISTA AULIA VERTIKA	P	0071896298	MOJOKERTO	2007-10-16	Masih Dalam Tahap Ujicoba
+GAGAH BUDI PRASETYO WIBOWO	L	0081042787	MOJOKERTO	2008-08-07	Masih Dalam Tahap Ujicoba
+GALEN RAMDHAN IRMANSYAH	L	0079332903	MOJOKERTO	2007-10-12	Masih Dalam Tahap Ujicoba
+GALIH SURYA PRADANA	L	0089881492	MOJOKERTO	2008-07-10	Masih Dalam Tahap Ujicoba
+Galuh Devid Febrian	L	0085158301	Mojokerto	2008-02-09	Masih Dalam Tahap Ujicoba
+GANESA PUTRI WIDODO	P	0099931309	MOJOKERTO	2009-02-27	Masih Dalam Tahap Ujicoba
+HAKAM PUTRA BUDIMAN	L	0079112679	MOJOKERTO	2008-03-05	Masih Dalam Tahap Ujicoba
+Hamid Goswami	L	0088687900	Mojokerto	2008-04-25	Masih Dalam Tahap Ujicoba
+Hana Sriayu Kholqiyah	P	0077561913	Mojokerto	2007-10-07	Masih Dalam Tahap Ujicoba
+Hanum Sekar Larasati	P	0082611201	Mojokerto	2008-04-21	Masih Dalam Tahap Ujicoba
+Haura Talitha Mardianca	P	0083651828	Mojokerto	2008-08-12	Masih Dalam Tahap Ujicoba
+HESTY FARISHA PUTRI	P	0089501880	MOJOKERTO	2008-02-19	Masih Dalam Tahap Ujicoba
+I'IN INAYAH HARYANTI	P	0092585339	MOJOKERTO	2009-02-24	Masih Dalam Tahap Ujicoba
+I GEDE PUTU DA'IB	L	0079991052	MOJOKERTO	2007-11-12	Masih Dalam Tahap Ujicoba
+IKA JUWITA FEBRIANTI	P	0088420809	Mojokerto	2008-02-26	Masih Dalam Tahap Ujicoba
+Ikbal Aji Oktaridho	L	0075948638	Mojokerto	2007-10-19	Masih Dalam Tahap Ujicoba
+INDAH ROHMATIN	P	0088587637	MOJOKERTO	2008-04-06	Masih Dalam Tahap Ujicoba
+Indah Surroyah	P	0081934969	Gresik	2008-08-09	Masih Dalam Tahap Ujicoba
+INDHIRA PUSPA RANI	P	0088409960	MOJOKERTO	2008-02-29	Masih Dalam Tahap Ujicoba
+INTAN CAHAYA APRILIA	P	0081388160	MOJOKERTO	2008-04-20	Masih Dalam Tahap Ujicoba
+INTAN DWI PRATIWI	P	0077045179	mojokerto	2007-04-03	Masih Dalam Tahap Ujicoba
+INTAN SUKMA NUR FAHRIZA	P	0084893417	SIDOARJO	2008-09-22	Masih Dalam Tahap Ujicoba
+IPANK SURYA ACHMAD MARDANI	L	0066977088	MOJOKERTO	2006-12-29	Masih Dalam Tahap Ujicoba
+Ismi Rulita Anggraini	P	0084400399	mojokerto	2008-01-07	Masih Dalam Tahap Ujicoba
+Isnadiar Ilman Wijayanto	L	0074549884	Mojokerto	2007-12-21	Masih Dalam Tahap Ujicoba
+ISTIBSYAROTUL INSIYAH	P	0077470259	MOJOKERTO	2007-10-30	Masih Dalam Tahap Ujicoba
+Izzatur Nadhif Putrinda Sari	P	0074438129	Mojokerto	2007-12-07	Masih Dalam Tahap Ujicoba
+JAZILAH RIHADATUL AIS	P	0069233388	MOJOKERTO	2006-12-27	Masih Dalam Tahap Ujicoba
+JIHAN ALMIRA RAMADHANI	P	0082842346	MOJOKERTO	2008-09-21	Masih Dalam Tahap Ujicoba
+Juanita Franchiska	P	0084439925	Mojokerto	2008-05-08	Masih Dalam Tahap Ujicoba
+KAIFA AULIA AZZAHRA	P	0072835671	MOJOKERTO	2007-11-06	Masih Dalam Tahap Ujicoba
+KAKA SEVALDO	L	0073347361	MOJOKERTO	2007-12-25	Masih Dalam Tahap Ujicoba
+KAMILA SUCI WULANDARI	P	0089183597	MOJOKERTO	2008-01-27	Masih Dalam Tahap Ujicoba
+KEISYA AYUDYAH EFENDY	P	0082221138	Mojokerto	2008-01-17	Masih Dalam Tahap Ujicoba
+KENNISA FAJAR UTAMI	P	0087682421	MOJOKERTO	2008-08-27	Masih Dalam Tahap Ujicoba
+KEVIN ALEXAVA CHINSY	L	0083830455	MOJOKERTO	2008-08-20	Masih Dalam Tahap Ujicoba
+KEVIN ZAKY PRASETYA	L	0071314507	MOJOKERTO	2007-09-10	Masih Dalam Tahap Ujicoba
+Keyla Nesa Septiana	P	0084242392	Mojokerto	2008-07-19	Masih Dalam Tahap Ujicoba
+Keysa Aila Ayha Azhura	P	0075077291	Mojokerto	2007-05-29	Masih Dalam Tahap Ujicoba
+KHAIRI AZMI	L	0071196435	PERAWANG	2007-07-25	Masih Dalam Tahap Ujicoba
+Khibran Firoos Rizqulloh	L	0083086594	Mojokerto	2008-02-18	Masih Dalam Tahap Ujicoba
+LAILA SINTIA NANDA	P	0088547949	JOMBANG	2008-01-22	Masih Dalam Tahap Ujicoba
+LAURA KRISKAL AMELIA	P	0081053290	MOJOKERTO	2008-08-16	Masih Dalam Tahap Ujicoba
+LAZUARDI FATTAH MUHAMMAD ARIF	L	0071867037	MOJOKERTO	2007-08-21	Masih Dalam Tahap Ujicoba
+LENI FEBRIANTI	P	0089667278	MOJOKERTO	2008-02-13	Masih Dalam Tahap Ujicoba
+LINTANG AURA RAHMA	P	0086101128	MOJOKERTO	2008-02-16	Masih Dalam Tahap Ujicoba
+LUSIANA DWI AGUSTIN	P	0089188881	MOJOKERTO	2008-08-01	Masih Dalam Tahap Ujicoba
+Luthfi Navila Aprilianita	P	0076321536	Balikpapan	2007-04-16	Masih Dalam Tahap Ujicoba
+M. AKBAR SURYA ADI WINATA	L	0072985374	MOJOKERTO	2007-05-22	Masih Dalam Tahap Ujicoba
+M. Irsyadul Ibath	L	0087979419	Mojokerto	2008-07-03	Masih Dalam Tahap Ujicoba
+MAHESWARA ARSY DWI WICAKSONO	L	0084716696	MOJOKERTO	2008-02-14	Masih Dalam Tahap Ujicoba
+Makhrus Aly Syariful Hidayah	L	0082616522	Mojokerto	2008-02-18	Masih Dalam Tahap Ujicoba
+MARISA RENATA ANGGRAENI	P	0083036070	Mojokerto	2008-09-14	Masih Dalam Tahap Ujicoba
+MARSHA CANTIKA PUTRI AZARAH	P	0081337768	mojokerto	2008-03-06	Masih Dalam Tahap Ujicoba
+MARSYA AULIA SALSABILA	P	0084499399	BANJARMASIN	2008-03-28	Masih Dalam Tahap Ujicoba
+Marsyah Dwi Agnesia	P	0076243169	Mojokerto	2007-08-25	Masih Dalam Tahap Ujicoba
+Maulidina Fairuz Azkhia	P	0087126641	Mojokerto	2008-04-01	Masih Dalam Tahap Ujicoba
+MAULIDYA NUR AMELIA PUTRI	P	0085146929	MOJOKERTO	2008-03-11	Masih Dalam Tahap Ujicoba
+MAYDA REVALINA PUTRI	P	0089173936	MOJOKERTO	2008-05-22	Masih Dalam Tahap Ujicoba
+MEISYA SAFIRA RIZQIYAH ANDRAWUNI	P	0075932164	Mojokerto	2007-08-12	Masih Dalam Tahap Ujicoba
+MELLYNDA NUR SEVIANTY	P	0083992468	MOJOKERTO	2008-02-04	Masih Dalam Tahap Ujicoba
+Mevi Angella Kurniawati	P	0079430929	Mojokerto	2007-08-25	Masih Dalam Tahap Ujicoba
+MITA APRILLIA	P	0082629472	MOJOKERTO	2008-04-10	Masih Dalam Tahap Ujicoba
+Mochamad Ridwan Dwi Andika	L	0085444542	Surabaya	2008-06-17	Masih Dalam Tahap Ujicoba
+MOCHAMMAD ADI SAMPIRO	L	0079117030	MOJOKERTO	2007-11-06	Masih Dalam Tahap Ujicoba
+MOCHAMMAD GIGIH JUANG PERSADA	L	0072043708	MOJOKERTO	2007-03-29	Masih Dalam Tahap Ujicoba
+MOCHAMMAD MIFTAKH ARIYANSAH	L	0081740072	Mojokerto	2008-04-20	Masih Dalam Tahap Ujicoba
+MOHAMAD IMAM SAFI'I	L	0086102430	MOJOKERTO	2008-06-05	Masih Dalam Tahap Ujicoba
+Mohammad Agus David Lukmansah	L	0089070857	Mojokerto	2008-08-16	Masih Dalam Tahap Ujicoba
+MOHAMMAD ARDANI FADHILAH	L	0072715247	MOJOKERTO	2007-04-01	Masih Dalam Tahap Ujicoba
+MOHAMMAD ARYA PUTRA	L	0087410526	MOJOKERTO	2008-08-25	Masih Dalam Tahap Ujicoba
+MOHAMMAD DAFA REFALDO OCTAVIAN	L	0078422537	MOJOKERTO	2007-10-22	Masih Dalam Tahap Ujicoba
+Mohammad Kevin	L	0073149662	Mojokerto	2007-12-01	Masih Dalam Tahap Ujicoba
+Mohammad Vepbian Putra Pratama	L	0088426855	Mojokerto	2008-02-07	Masih Dalam Tahap Ujicoba
+MOKHAMMAD RAHUL SAPUTRA	L	0078223513	MOJOKERTO	2007-08-21	Masih Dalam Tahap Ujicoba
+Muchammad Afif Rizal Pratama	L	0081880493	Mojokerto	2008-05-31	Masih Dalam Tahap Ujicoba
+Muhamad Rizal Wahyudi	L	0079739001	Mojokerto	2007-06-26	Masih Dalam Tahap Ujicoba
+MUHAMMAD ABHI AL FAHREZI	L	0086233944	Mojokerto	2008-06-08	Masih Dalam Tahap Ujicoba
+MUHAMMAD ADAM SAPUTRA	L	0071666490	MOJOKERTO	2007-08-14	Masih Dalam Tahap Ujicoba
+Muhammad Adib Fachrie Akbar	L	0088609947	Surabaya	2008-01-01	Masih Dalam Tahap Ujicoba
+MUHAMMAD AINNUR FATIQHIN	L	0073226488	MOJOKERTO	2007-07-09	Masih Dalam Tahap Ujicoba
+MUHAMMAD ALI AFIFUDIN	L	0073827423	MOJOKERTO	2007-12-18	Masih Dalam Tahap Ujicoba
+MUHAMMAD ALI RIDHO	L	0083834154	MOJOKERTO	2008-02-13	Masih Dalam Tahap Ujicoba
+MUHAMMAD ARINAL HAQ	L	0082075310	SIDOARJO	2008-09-28	Masih Dalam Tahap Ujicoba
+Muhammad Dwi Rangga	L	0083993094	Mojokerto	2008-09-17	Masih Dalam Tahap Ujicoba
+MUHAMMAD DWI SEPTIAN RAMADANA	L	0089804434	MOJOKERTO	2008-09-26	Masih Dalam Tahap Ujicoba
+MUHAMMAD FAHRI ANDRIAN	L	0087657889	MOJOKERTO	2008-07-09	Masih Dalam Tahap Ujicoba
+MUHAMMAD FATIHUL QOLBI	L	0083265630	MOJOKERTO	2008-05-05	Masih Dalam Tahap Ujicoba
+MUHAMMAD HAMDAN ARIFIAN	L	0082376354	MOJOKERTO	2008-03-11	Masih Dalam Tahap Ujicoba
+Muhammad Ilham Akbar	L	0088012111	Mojokerto	2008-04-09	Masih Dalam Tahap Ujicoba
+MUHAMMAD IQBAL HILLABI	L	0084321277	MOJOKERTO	2008-08-24	Masih Dalam Tahap Ujicoba
+MUHAMMAD KHOIRUL FATAH	L	0083979988	Mojokerto	2008-01-10	Masih Dalam Tahap Ujicoba
+Muhammad Lutfi Firmansyah	L	0084422817	Mojokerto	2008-01-19	Masih Dalam Tahap Ujicoba
+Muhammad Marcel Dwi Andika	L	0082095631	Mojokerto	2008-03-02	Masih Dalam Tahap Ujicoba
+Muhammad Nadivfulloh	L	0086079253	Mojokerto	2008-09-08	Masih Dalam Tahap Ujicoba
+MUHAMMAD NAFIQ HAKIKI	L	0087425883	MOJOKERTO	2008-03-16	Masih Dalam Tahap Ujicoba
+Muhammad Nasca Putra Sutikno	L	0081879091	Mojokerto	2008-05-26	Masih Dalam Tahap Ujicoba
+MUHAMMAD NAUFAL HABIBI	L	0089783366	MOJOKERTO	2008-03-22	Masih Dalam Tahap Ujicoba
+MUHAMMAD NIRWAN HARTADI	L	0085208555	MOJOKERTO	2008-04-21	Masih Dalam Tahap Ujicoba
+MUHAMMAD NOVA AKBAR ADITIYA	L	0075732424	MOJOKERTO	2007-12-19	Masih Dalam Tahap Ujicoba
+MUHAMMAD RAFI ABDILLAH TSANI	L	0079962583	MOJOKERTO	2007-07-19	Masih Dalam Tahap Ujicoba
+Muhammad Rafi Bassam Azizi	L	0087129833	Surabaya	2008-06-07	Masih Dalam Tahap Ujicoba
+Muhammad Sheren Ramadhani	L	0079029779	Mojokerto	2007-09-23	Masih Dalam Tahap Ujicoba
+Muhammad Zaky	L	0086171527	Mojokerto	2008-01-15	Masih Dalam Tahap Ujicoba
+MUHAMMAD ZUHDI AKBAR ZAMHURI	L	0078092316	GRESIK	2007-10-21	Masih Dalam Tahap Ujicoba
+MUKHAMAD RIKO BAIDILLAH	L	0077746170	Mojokerto	2007-08-05	Masih Dalam Tahap Ujicoba
+MUKHAMMAD FAJAR ABDILLAH	L	0076461247	MOJOKERTO	2007-03-12	Masih Dalam Tahap Ujicoba
+MUKHAMMAD HANIF KHOIRULLOH	L	0084643730	MOJOKERTO	2008-07-23	Masih Dalam Tahap Ujicoba
+Mukhammad Rifan Al Farid	L	0079972040	Mojokerto	2007-01-28	Masih Dalam Tahap Ujicoba
+MUSLIKHATUN KHAFIDHO	P	0089192252	MOJOKERTO	2008-09-27	Masih Dalam Tahap Ujicoba
+MUTIARA LANAKAYLA FERNANDA	P	0086986693	MOJOKERTO	2008-07-06	Masih Dalam Tahap Ujicoba
+Muzza Three Tungga Dewi	P	0085156249	Mojokerto	2008-09-02	Masih Dalam Tahap Ujicoba
+NABILA AGUSTINA SUSANTO	P	0073689548	Mojokerto	2007-08-16	Masih Dalam Tahap Ujicoba
+Nabila Kaufi Zahra	P	0071865181	Mojokerto	2007-05-11	Masih Dalam Tahap Ujicoba
+NABILA KESYA OLIFIA	P	0084539393	MOJOKERTO	2008-05-19	Masih Dalam Tahap Ujicoba
+NACHA AGUSTIN NISA'UL KHOIROH	P	0087304583	MOJOKERTO	2008-08-28	Masih Dalam Tahap Ujicoba
+NADIA PUTRI AGUSTIN	P	0079376509	MOJOKERTO	2007-08-12	Masih Dalam Tahap Ujicoba
+NADINE DEA ANANTA	P	0073142964	MOJOKERTO	2007-07-02	Masih Dalam Tahap Ujicoba
+NADIZA SUKMA FITRI	P	0073873813	MOJOKERTO	2007-10-12	Masih Dalam Tahap Ujicoba
+Nadya Najwa Herningtiyas	P	0088889740	Mojokerto	2008-05-19	Masih Dalam Tahap Ujicoba
+NAFIDHATUL IKLIMAH	P	0074464786	MOJOKERTO	2007-10-07	Masih Dalam Tahap Ujicoba
+NAILA ALMADINAH	P	0076872752	MOJOKERTO	2007-11-24	Masih Dalam Tahap Ujicoba
+NAILA DEA REVALINA	P	0078223880	MOJOKERTO	2007-12-11	Masih Dalam Tahap Ujicoba
+Najma Mahada Syarifah	P	0083542850	Mojokerto	2008-01-10	Masih Dalam Tahap Ujicoba
+NANDA ADITYA RAMADHAN	L	0074841684	Mojokerto	2007-09-20	Masih Dalam Tahap Ujicoba
+NANDA ELVICHAIRA	P	0088775612	MOJOKERTO	2008-04-10	Masih Dalam Tahap Ujicoba
+NASHWA AULIA AZZAHRA	P	0087961877	MOJOKERTO	2008-07-23	Masih Dalam Tahap Ujicoba
+Nathanael Abraham	L	0073527799	Mojokerto	2007-05-26	Masih Dalam Tahap Ujicoba
+NAZAR DIVA NUGRAHA	L	0085913394	MOJOKERTO	2008-03-06	Masih Dalam Tahap Ujicoba
+NAZILA NUR AINI	P	0083035526	Mojokerto	2008-03-22	Masih Dalam Tahap Ujicoba
+NEZA AMELIA	P	0085749424	MOJOKERTO	2008-05-02	Masih Dalam Tahap Ujicoba
+NOVIA AMILUS SHOLIKHAH	P	3084057104	MOJOKERTO	2007-11-29	Masih Dalam Tahap Ujicoba
+NOVIA KHARISMA FAHRUN NISA	P	0078402430	MOJOKERTO	2007-11-19	Masih Dalam Tahap Ujicoba
+NOVIA MAHARANI PUTRI	P	0076114845	MOJOKERTO	2007-11-27	Masih Dalam Tahap Ujicoba
+NUR AZIZAH	P	0073997246	MOJOKERTO	2007-10-30	Masih Dalam Tahap Ujicoba
+NUR FADILAH FARIKHATUL MAWADDAH	P	3086688336	MOJOKERTO	2008-02-22	Masih Dalam Tahap Ujicoba
+NUR HABIBATUR ROHMAH	P	0077213531	MOJOKERTO	2007-08-24	Masih Dalam Tahap Ujicoba
+NUR KHIFDIANA	P	0078579363	MOJOKERTO	2007-09-15	Masih Dalam Tahap Ujicoba
+NURLAILA NOVIYANTI	P	3065966180	MOJOKERTO	2007-12-19	Masih Dalam Tahap Ujicoba
+OKTAVIA MUJIATUL AZIZA	P	0078776729	MOJOKERTO	2007-10-08	Masih Dalam Tahap Ujicoba
+OLIVIA SULISTYOWATI	P	0076772706	mojokerto	2007-08-07	Masih Dalam Tahap Ujicoba
+Putri Rania Reiha Nurayuna	P	0081385368	Mojokerto	2008-06-15	Masih Dalam Tahap Ujicoba
+PUTRI RICAYANSARI	P	0076485686	MOJOKERTO	2007-02-04	Masih Dalam Tahap Ujicoba
+Putri Salsyabila Febrianti	P	0081344587	Mojokerto	2008-02-06	Masih Dalam Tahap Ujicoba
+QHOIRUNNISA AL IZATI	P	0072765794	MOJOKERTO	2007-12-03	Masih Dalam Tahap Ujicoba
+QURROTA A'YUNI	P	0078698438	Mojokerto	2007-07-29	Masih Dalam Tahap Ujicoba
+Rachel Puri Febrian	P	0085242732	Kediri	2008-02-15	Masih Dalam Tahap Ujicoba
+RAGIEL PUTRO SADEWO	L	0074056658	MOJOKERTO	2007-10-07	Masih Dalam Tahap Ujicoba
+RAHARDIAN ANGGRAENI MEISYA	P	0079903184	KEDIRI	2007-05-26	Masih Dalam Tahap Ujicoba
+RAHMA INTANIA MAUDHUA	P	0084854615	mojokerto	2008-10-31	Masih Dalam Tahap Ujicoba
+RAHMA TSANI PUTRI ANINDYA KHALILAH	P	0073118071	SIDOARJO	2007-07-12	Masih Dalam Tahap Ujicoba
+RAHMAD AGIL SANTOSO	L	3076047533	MOJOKERTO	2007-11-12	Masih Dalam Tahap Ujicoba
+RAHMAD DAFFA ATTAHIR	L	0089538735	MOJOKERTO	2008-01-08	Masih Dalam Tahap Ujicoba
+RAHMAD REHAN ZAKI	L	3074741818	Mojokerto	2007-08-05	Masih Dalam Tahap Ujicoba
+Rahmadani Trihapsari	P	0075037349	Mojokerto	2007-10-10	Masih Dalam Tahap Ujicoba
+RAISYA VALLA URDHA	L	0085226613	MOJOKERTO	2008-01-28	Masih Dalam Tahap Ujicoba
+RAKA PUTRA PRATAMA	L	0072180902	SURABAYA	2007-12-10	Masih Dalam Tahap Ujicoba
+Rakadino Varo Fardana	L	0078256416	SURABAYA	2007-11-14	Masih Dalam Tahap Ujicoba
+Randy Dava Awalludin	L	0074310376	Mojokerto	2007-05-28	Masih Dalam Tahap Ujicoba
+RANGGA ANDIKA DEWA	L	0076655119	MOJOKERTO	2007-08-12	Masih Dalam Tahap Ujicoba
+RASYA PUTRA RAHMANSYAH	L	0074464810	MOJOKERTO	2007-02-22	Masih Dalam Tahap Ujicoba
+Razak Affadillah	L	0081342130	Mojokerto	2008-04-12	Masih Dalam Tahap Ujicoba
+REGGI REVIOLETA ANGGRAINI	P	0085933601	MOJOKERTO	2008-05-08	Masih Dalam Tahap Ujicoba
+REGINA BALQHIS MUHAMMAD	P	0087632803	MOJOKERTO	2008-05-14	Masih Dalam Tahap Ujicoba
+REHAN NABIL SULAIMAN	L	0076420825	MOJOKERTO	2007-08-08	Masih Dalam Tahap Ujicoba
+REINHARD ERIC FIRMANSYAH	L	0086281202	MOJOKERTO	2008-04-15	Masih Dalam Tahap Ujicoba
+REISYAH NURIL AURELA	P	0073213476	MOJOKERTO	2007-12-24	Masih Dalam Tahap Ujicoba
+Revalina Cahyaningtyas	P	0073598642	Mojokerto	2007-11-14	Masih Dalam Tahap Ujicoba
+REVITA ANJANI OKTAFITRIANTI	P	0079030777	MOJOKERTO	2007-10-19	Masih Dalam Tahap Ujicoba
+REYNO FEBRIAN SETYA PURNAWAN	L	0086458170	MOJOKERTO	2008-02-20	Masih Dalam Tahap Ujicoba
+Risdha Cahya Kirani	P	0075645010	Mojokerto	2007-12-19	Masih Dalam Tahap Ujicoba
+RISKA ALNUR ROHMA	P	0078554484	MOJOKERTO	2007-11-21	Masih Dalam Tahap Ujicoba
+RISMA AULIA PUTRI	P	0072310402	Mojokerto	2007-05-21	Masih Dalam Tahap Ujicoba
+Risma Putri Finasih	P	0078294656	Mojokerto	2007-08-14	Masih Dalam Tahap Ujicoba
+RIX IKHWA SAL SABIL	L	0079064556	MOJOKERTO	2007-10-29	Masih Dalam Tahap Ujicoba
+Rizka Yulista	P	0072249118	Mojokerto	2007-07-19	Masih Dalam Tahap Ujicoba
+RIZKI FIRMAN SAPUTRA	L	0081635456	Mojokerto	2008-11-10	Masih Dalam Tahap Ujicoba
+Salaca Edulis	P	0071647576	Mojokerto	2007-08-21	Masih Dalam Tahap Ujicoba
+Salsa Bella Febrianti	P	0081821361	Mojokerto	2008-02-19	Masih Dalam Tahap Ujicoba
+SALWA PRIDANA TALIA YUANITA	P	0086015625	MOJOKERTO	2008-06-30	Masih Dalam Tahap Ujicoba
+SANTI AMELIA	P	0083427152	MOJOKERTO	2008-05-06	Masih Dalam Tahap Ujicoba
+Saskiya Cantik Jelita	P	0089610653	Mojokerto	2008-05-08	Masih Dalam Tahap Ujicoba
+Saskiyah Ramadhani	P	0077208980	Mojokerto	2007-09-13	Masih Dalam Tahap Ujicoba
+SATRIA LUCKY KRISTIANTO	L	0081840328	SIDOARJO	2008-03-09	Masih Dalam Tahap Ujicoba
+SAVIRANDA ERINA NURUL FAJRIYAH	P	0083931582	Mojokerto	2008-05-30	Masih Dalam Tahap Ujicoba
+SELVI APRILIYANTI	P	0073515650	MOJOKERTO	2007-04-05	Masih Dalam Tahap Ujicoba
+SHAFA ALIFAH AULIA	P	0098658643	JEPARA	2009-03-11	Masih Dalam Tahap Ujicoba
+Shayla Elizatul Fitria	P	0079715672	Mojokerto	2007-07-26	Masih Dalam Tahap Ujicoba
+SHERLY NATASYA	P	0086873241	MOJOKERTO	2008-05-31	Masih Dalam Tahap Ujicoba
+SHINTA FIRNANDASARI	P	0081048094	MOJOKERTO	2008-04-17	Masih Dalam Tahap Ujicoba
+SHINTIA HESTI NUR CHOLIFAH	P	0077648893	MOJOKERTO	2007-06-05	Masih Dalam Tahap Ujicoba
+SILMI NAFILATIN NAWAFILA	P	0088864680	MOJOKERTO	2008-03-30	Masih Dalam Tahap Ujicoba
+SISKA DWI NUR AINI	P	0089255240	MOJOKERTO	2008-01-08	Masih Dalam Tahap Ujicoba
+Siti aisyah azzahra	P	0073176781	Denpasar	2007-11-19	Masih Dalam Tahap Ujicoba
+SITI FARINA ANGGRAINI	P	3082319231	MOJOKERTO	2008-05-24	Masih Dalam Tahap Ujicoba
+SITI NUR AZIZAH	P	0072410250	MOJOKERTO	2007-10-02	Masih Dalam Tahap Ujicoba
+Siti Nur Jannah	P	0076791597	Mojokerto	2007-06-21	Masih Dalam Tahap Ujicoba
+SUFRA YUGIK ANJARSONO	L	0086915082	MOJOKERTO	2008-05-12	Masih Dalam Tahap Ujicoba
+SYAFA WINDI AULIA	P	0076966198	SURABAYA	2007-06-28	Masih Dalam Tahap Ujicoba
+Terry Luana Dwi Putri	P	0083057468	Mojokerto	2008-06-18	Masih Dalam Tahap Ujicoba
+TIARA ADETYA SATRIANI	P	0079967238	SURABAYA	2007-08-12	Masih Dalam Tahap Ujicoba
+TITA INDIKA SOLIKHAH	P	0078030423	MOJOKERTO	2007-08-02	Masih Dalam Tahap Ujicoba
+Vanessa Denise Anindya	P	0077790948	Mojokerto	2007-12-18	Masih Dalam Tahap Ujicoba
+Varenza Aurellia	P	3057523811	Mojokerto	2008-10-28	Masih Dalam Tahap Ujicoba
+Velina Taurizza Az Zahra	P	0081222371	Mojokerto	2008-04-11	Masih Dalam Tahap Ujicoba
+Vera Puspita Sari	P	0075895432	Mojokerto	2007-09-24	Masih Dalam Tahap Ujicoba
+Vira Amalia Sulaiman	P	0072805277	Sidoarjo	2007-08-14	Masih Dalam Tahap Ujicoba
+WAHYU ABIYYAN SYAH	L	0074419024	MOJOKERTO	2007-02-21	Masih Dalam Tahap Ujicoba
+WAHYU DWI CAHYONO	L	0077624981	MOJOKERTO	2007-08-22	Masih Dalam Tahap Ujicoba
+WIDIA RAHAYU	P	0081932213	MOJOKERTO	2008-01-24	Masih Dalam Tahap Ujicoba
+WIDYA CAHYANY PRATIWY	P	3078536663	MOJOKERTO	2007-08-28	Masih Dalam Tahap Ujicoba
+WIDYA ROSA AMELIA SUPRAPTO	P	0089791727	BALIKPAPAN	2008-12-25	Masih Dalam Tahap Ujicoba
+WILDA NUR FEBRIANA	P	0086613400	MOJOKERTO	2008-02-18	Masih Dalam Tahap Ujicoba
+WILDHI URBI'MAULY	P	0087464890	MOJOKERTO	2008-06-19	Masih Dalam Tahap Ujicoba
+WINDA NAISILLA RISKI	P	0074357291	MOJOKERTO	2007-01-21	Masih Dalam Tahap Ujicoba
+YENI ALVIDAMAYANTI	P	0087750433	MOJOKERTO	2008-04-07	Masih Dalam Tahap Ujicoba
+YOHANES EBIT CHRISTIO	L	0076734321	MOJOKERTO	2007-03-14	Masih Dalam Tahap Ujicoba
+YOSAYVIA HANY SUSWANTO	P	0088339110	MOJOKERTO	2008-07-22	Masih Dalam Tahap Ujicoba
+YULIA AZZAHRA ISNAINI	P	0088762126	MOJOKERTO	2008-07-07	Masih Dalam Tahap Ujicoba
+ZAHRA DWI ULMILA	P	0082803899	MOJOKERTO	2008-07-14	Masih Dalam Tahap Ujicoba
+ZAHRA MAULIDIA RAHMATANBILLAH	P	0088887104	MOJOKERTO	2008-03-20	Masih Dalam Tahap Ujicoba
+Zahrotul Musdalifah	P	0087718290	Mojokerto	2008-02-07	Masih Dalam Tahap Ujicoba
+Zalfaa Ayuning Prameswari	P	0073219614	Mojokerto	2007-12-31	Masih Dalam Tahap Ujicoba
+ZAZKY YASMIN AULIA	P	0083938889	MOJOKERTO	2008-02-15	Masih Dalam Tahap Ujicoba
+ZYUVEN SYAFLONA RATU	P	0089462112	LAMONGAN	2008-01-03	Masih Dalam Tahap Ujicoba`;
+
+        // Sistem cerdas membaca format CSV (Tab atau Koma)
+        const dataSiswa = [];
+        const rows = rawCSV.trim().split("\n");
+        for(let i = 1; i < rows.length; i++) {
+            if(!rows[i].trim()) continue;
+            // Memisahkan berdasarkan Koma atau Tab (\t)
+            const cols = rows[i].split(/\t|,/);
+            if(cols.length >= 6) {
+                // Mengecek apakah data memiliki kolom 'No' di urutan pertama
+                let offset = (cols.length >= 7 && !isNaN(cols[0].trim())) ? 1 : 0;
+                
+                dataSiswa.push({
+                    nama: cols[0 + offset].trim(),
+                    nisn: cols[2 + offset].trim(),
+                    tgl_lahir: cols[4 + offset].trim(),
+                    status: cols[5 + offset].trim()
+                });
+            }
+        }
+
+        const form = document.getElementById('cekForm');
+        const searchSection = document.getElementById('search-section');
+        const countdownSection = document.getElementById('countdown-section');
+        const loadingSection = document.getElementById('loading-section');
+        const resultSection = document.getElementById('result-section');
+
+        // ==========================================
+        // PENGATURAN WAKTU PENGUMUMAN (Diubah sementara untuk ujicoba)
+        // ==========================================
+        // PENTING: Ubah tahun 2000 kembali ke 2026 jika web sudah mau dirilis sungguhan!
+        const waktuPengumuman = new Date("May 4, 2000 15:00:00").getTime();
+        
+        let timerCountdown;
+
+        function updateCountdown() {
+            const sekarang = new Date().getTime();
+            const selisih = waktuPengumuman - sekarang;
+
+            if (selisih > 0) {
+                countdownSection.classList.remove('hidden');
+                searchSection.classList.add('hidden');
+
+                const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+                const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+                const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = hari.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = jam.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = menit.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = detik.toString().padStart(2, '0');
+            } else {
+                countdownSection.classList.add('hidden');
+                searchSection.classList.remove('hidden');
+                if (timerCountdown) {
+                    clearInterval(timerCountdown);
+                }
+            }
+        }
+
+        updateCountdown();
+        timerCountdown = setInterval(updateCountdown, 1000);
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const inputNisn = document.getElementById('nisn').value;
+            const inputDob = document.getElementById('dob').value;
+
+            searchSection.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+            loadingSection.classList.add('flex');
+
+            setTimeout(() => {
+                const siswa = dataSiswa.find(s => s.nisn === inputNisn && s.tgl_lahir === inputDob);
+
+                loadingSection.classList.add('hidden');
+                loadingSection.classList.remove('flex');
+
+                if (siswa) {
+                    tampilkanHasil(siswa);
+                } else {
+                    tampilkanError();
+                }
+            }, 1000);
+        });
+
+        function tampilkanHasil(siswa) {
+            resultSection.classList.remove('hidden');
+            resultSection.classList.add('flex');
+
+            document.getElementById('result-name').textContent = siswa.nama;
+            document.getElementById('result-nisn').textContent = siswa.nisn;
+
+            const iconContainer = document.getElementById('result-icon');
+            const statusBox = document.getElementById('result-status-box');
+
+            const statusSiswa = siswa.status.toUpperCase();
+
+            // Menggunakan tanda kutip ganda dan tunggal standar untuk menghindari masalah syntax template literal
+            if (statusSiswa === "LULUS") {
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl text-white shadow-md bg-green-500";
+                iconContainer.innerHTML = "<i class='ph ph-check-circle'></i>";
+                
+                statusBox.className = "w-full py-4 px-6 rounded-xl border-2 mb-6 font-bold text-xl tracking-wide bg-green-50 border-green-200 text-green-700";
+                statusBox.innerHTML = "SELAMAT!<br><span class='text-sm font-normal text-green-600'>Anda Dinyatakan</span><br>LULUS";
+            } else if (statusSiswa === "TIDAK LULUS") {
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl text-white shadow-md bg-red-500";
+                iconContainer.innerHTML = "<i class='ph ph-x-circle'></i>";
+                
+                statusBox.className = "w-full py-4 px-6 rounded-xl border-2 mb-6 font-bold text-xl tracking-wide bg-red-50 border-red-200 text-red-700";
+                statusBox.innerHTML = "MOHON MAAF<br><span class='text-sm font-normal text-red-600'>Anda Dinyatakan</span><br>TIDAK LULUS";
+            } else {
+                // Untuk status seperti "Masih Dalam Tahap Ujicoba"
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl text-white shadow-md bg-blue-500";
+                iconContainer.innerHTML = "<i class='ph ph-info'></i>";
+                
+                statusBox.className = "w-full py-4 px-6 rounded-xl border-2 mb-6 font-bold text-lg tracking-wide bg-blue-50 border-blue-200 text-blue-700";
+                statusBox.innerHTML = "STATUS SAAT INI:<br><span class='text-sm font-normal text-blue-600'>" + siswa.status + "</span>";
+            }
+        }
+
+        function tampilkanError() {
+            resultSection.classList.remove('hidden');
+            resultSection.classList.add('flex');
+
+            document.getElementById('result-name').textContent = "Data Tidak Ditemukan";
+            document.getElementById('result-nisn').textContent = "-";
+
+            const iconContainer = document.getElementById('result-icon');
+            const statusBox = document.getElementById('result-status-box');
+
+            iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl text-white shadow-md bg-yellow-500";
+            iconContainer.innerHTML = "<i class='ph ph-warning-circle'></i>";
+            
+            statusBox.className = "w-full py-4 px-6 rounded-xl border-2 mb-6 font-medium text-md bg-yellow-50 border-yellow-200 text-yellow-700";
+            statusBox.innerHTML = "Silakan periksa kembali <b>NISN</b> dan <b>Tanggal Lahir</b> yang Anda masukkan. Pastikan sudah sesuai dengan data sekolah.";
+        }
+
+        function resetForm() {
+            resultSection.classList.add('hidden');
+            resultSection.classList.remove('flex');
+            searchSection.classList.remove('hidden');
+            form.reset();
+        }
+    </script>
+</body>
+</html>
